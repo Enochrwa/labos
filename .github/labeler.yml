@@ -1,0 +1,25 @@
+api:
+  - changed-files:
+      - any-glob-to-any-file: 'apps/api/**'
+web:
+  - changed-files:
+      - any-glob-to-any-file: 'apps/web/**'
+database:
+  - changed-files:
+      - any-glob-to-any-file: ['packages/db/**']
+shared:
+  - changed-files:
+      - any-glob-to-any-file: 'packages/shared/**'
+infra:
+  - changed-files:
+      - any-glob-to-any-file: ['infra/**', 'docker-compose*.yml', '**/Dockerfile']
+ci:
+  - changed-files:
+      - any-glob-to-any-file: '.github/**'
+documentation:
+  - changed-files:
+      - any-glob-to-any-file: ['docs/**', '**/*.md']
+tests:
+  - changed-files:
+      - any-glob-to-any-file:
+          ['e2e/**', 'tests/**', '**/*.spec.ts', '**/*.test.ts', '**/*.test.tsx']

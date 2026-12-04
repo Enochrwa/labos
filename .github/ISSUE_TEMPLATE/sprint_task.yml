@@ -1,0 +1,26 @@
+name: Sprint task
+description: A planned work item from docs/sprints
+labels: [sprint]
+body:
+  - type: input
+    id: sprint
+    attributes:
+      label: Sprint
+      placeholder: Sprint 1
+    validations:
+      required: true
+  - type: input
+    id: story
+    attributes:
+      label: Story id
+      placeholder: S1-US-03
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope and approach
+    validations:
+      required: true
+  - type: textarea
+    id: dod
+    attributes:
+      label: Done when
