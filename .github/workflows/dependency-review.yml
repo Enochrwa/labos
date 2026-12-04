@@ -9,6 +9,9 @@ permissions:
 jobs:
   review:
     runs-on: ubuntu-latest
+    # Requires the dependency graph (Settings, Code security). Non-blocking until it is enabled;
+    # then remove continue-on-error to make high-severity findings block merges.
+    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
       - uses: actions/dependency-review-action@v4

@@ -35,5 +35,6 @@ NestJS 12 is ESM-only; tests run on Vitest with SWC (ADR 0002). Tenant isolation
 - Tenant provisioning function and platform role (`app.provision_tenant`).
 - Test data helpers in `packages/db` for creating tenants and users.
 - Branch protection on `main` with `ci-success` required (a repository setting, done in GitHub).
-- Docker image builds are verified by CI on the first push; no Docker daemon was available while building Sprint 0.
+- Verified on GitHub: CI (quality, unit, integration, build, Playwright e2e), CodeQL, secret scan and both Docker image builds passed on `main`.
+- Repository settings to apply by hand: branch protection on `main` requiring `ci-success`; enable the dependency graph so Dependency review can block risky dependencies (then remove `continue-on-error`); review or close the initial Dependabot pull requests (major bumps for TypeScript, Node and PostgreSQL are intentionally held back by `.github/dependabot.yml`).
 - Kinyarwanda and French strings are drafts and need native review.

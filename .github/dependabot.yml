@@ -23,6 +23,12 @@ updates:
           ]
       testing:
         patterns: ['vitest', '@vitest/*', '@playwright/test', '@testing-library/*', 'supertest']
+    ignore:
+      # Hold until typescript-eslint, tsup, NestJS and drizzle-kit officially support it.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
     commit-message: { prefix: 'chore(deps)' }
   - package-ecosystem: github-actions
     directory: /
@@ -31,8 +37,18 @@ updates:
   - package-ecosystem: docker
     directories: ['/apps/api', '/apps/web']
     schedule: { interval: weekly }
+    ignore:
+      # Node majors are adopted deliberately (see ADR 0002 and .nvmrc), not automatically.
+      - dependency-name: node
+        update-types: ['version-update:semver-major']
     commit-message: { prefix: 'chore(docker)' }
   - package-ecosystem: docker-compose
     directory: /
     schedule: { interval: weekly }
+    ignore:
+      # Database and cache majors need a tested migration plan.
+      - dependency-name: postgres
+        update-types: ['version-update:semver-major']
+      - dependency-name: redis
+        update-types: ['version-update:semver-major']
     commit-message: { prefix: 'chore(docker)' }
