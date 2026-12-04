@@ -1,0 +1,85 @@
+# Single-server production stack (one small VPS). Caddy terminates TLS and serves the web app.
+#   cp .env.prod.example .env.prod   # then fill in every value
+#   docker compose -f docker-compose.prod.yml --env-file .env.prod up -d
+name: labos
+
+x-api-env: &api-env
+  NODE_ENV: production
+  APP_NAME: labos
+  LOG_LEVEL: info
+  API_HOST: 0.0.0.0
+  API_PORT: '3000'
+  CORS_ORIGINS: https://${SITE_ADDRESS}
+  SWAGGER_ENABLED: 'false'
+  DATABASE_URL: postgres://labos_app:${LABOS_APP_PASSWORD}@postgres:5432/labos
+  REDIS_URL: redis://redis:6379
+  JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET}
+  JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET}
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: labos
+      LABOS_OWNER_PASSWORD: ${LABOS_OWNER_PASSWORD}
+      LABOS_APP_PASSWORD: ${LABOS_APP_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./infra/postgres/init-prod:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres -d labos']
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks: [internal]
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ['redis-server', '--appendonly', 'yes']
+    volumes: [redisdata:/data]
+    networks: [internal]
+
+  migrate:
+    image: ghcr.io/${GHCR_OWNER}/labos-api:${TAG:-latest}
+    restart: 'no'
+    depends_on:
+      postgres: { condition: service_healthy }
+    environment:
+      DATABASE_MIGRATION_URL: postgres://labos_owner:${LABOS_OWNER_PASSWORD}@postgres:5432/labos
+    command: ['node', 'node_modules/@labos/db/dist/migrate-cli.js']
+    networks: [internal]
+
+  api:
+    image: ghcr.io/${GHCR_OWNER}/labos-api:${TAG:-latest}
+    restart: unless-stopped
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      redis: { condition: service_started }
+    environment: *api-env
+    networks: [internal]
+
+  web:
+    image: ghcr.io/${GHCR_OWNER}/labos-web:${TAG:-latest}
+    restart: unless-stopped
+    depends_on: [api]
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS}
+      API_UPSTREAM: api:3000
+    ports: ['80:80', '443:443', '443:443/udp']
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+    networks: [internal]
+
+networks:
+  internal:
+
+volumes:
+  pgdata:
+  redisdata:
+  caddy_data:
+  caddy_config:
