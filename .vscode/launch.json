@@ -1,0 +1,14 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug API (built)",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/apps/api/dist/main.js",
+      "envFile": "${workspaceFolder}/.env",
+      "preLaunchTask": null,
+      "skipFiles": ["<node_internals>/**"]
+    }
+  ]
+}
