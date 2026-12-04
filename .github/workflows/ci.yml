@@ -31,9 +31,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm format:check
-      - run: |
-          set -o pipefail
-          (pnpm lint) 2>&1 | tee step.log || { echo "::error title=lint::$(tail -c 2500 step.log | sed 's/\x1b\[[0-9;]*m//g' | tr '\n' '~' | sed 's/%/%25/g')"; exit 1; }
+      - run: pnpm lint
       - run: pnpm typecheck
 
   test:
@@ -48,9 +46,7 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: |
-          set -o pipefail
-          (pnpm test) 2>&1 | tee step.log || { echo "::error title=test::$(tail -c 2500 step.log | sed 's/\x1b\[[0-9;]*m//g' | tr '\n' '~' | sed 's/%/%25/g')"; exit 1; }
+      - run: pnpm test
       - uses: actions/upload-artifact@v4
         if: always()
         with:
