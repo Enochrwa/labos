@@ -1,0 +1,28 @@
+{
+  "app": {
+    "name": "LabOS",
+    "tagline": "Gérez votre laboratoire en toute confiance, même sans internet."
+  },
+  "nav": { "home": "Accueil", "status": "État du système", "language": "Langue" },
+  "home": {
+    "title": "Bienvenue sur LabOS",
+    "intro": "Demandes, résultats, stocks et rapports vérifiés dans un système sécurisé conçu pour les petits laboratoires et cliniques.",
+    "cta": "Voir l'état du système"
+  },
+  "status": {
+    "title": "État du système",
+    "loading": "Vérification du serveur...",
+    "unreachable": "Impossible de joindre le serveur. Vous pourrez continuer à travailler hors ligne lorsque le mode hors ligne sera activé.",
+    "overall": {
+      "ok": "Tous les systèmes fonctionnent",
+      "degraded": "Certains services sont indisponibles"
+    },
+    "database": "Base de données",
+    "redis": "Cache et files d'attente",
+    "up": "En marche",
+    "down": "Indisponible",
+    "skipped": "Non configuré",
+    "retry": "Vérifier à nouveau"
+  },
+  "notFound": { "title": "Page introuvable", "back": "Retour à l'accueil" }
+}

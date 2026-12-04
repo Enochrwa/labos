@@ -1,0 +1,25 @@
+{
+  "app": {
+    "name": "LabOS",
+    "tagline": "Run your laboratory with confidence, even when the internet is down."
+  },
+  "nav": { "home": "Home", "status": "System status", "language": "Language" },
+  "home": {
+    "title": "Welcome to LabOS",
+    "intro": "Orders, results, stock and verified reports in one secure system built for small labs and clinics.",
+    "cta": "Check system status"
+  },
+  "status": {
+    "title": "System status",
+    "loading": "Checking the server...",
+    "unreachable": "Cannot reach the server. You can keep working offline once offline mode is enabled.",
+    "overall": { "ok": "All systems are running", "degraded": "Some services are not available" },
+    "database": "Database",
+    "redis": "Cache and queues",
+    "up": "Running",
+    "down": "Not available",
+    "skipped": "Not configured",
+    "retry": "Check again"
+  },
+  "notFound": { "title": "Page not found", "back": "Back to home" }
+}

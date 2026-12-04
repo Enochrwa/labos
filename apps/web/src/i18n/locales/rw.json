@@ -1,0 +1,25 @@
+{
+  "app": {
+    "name": "LabOS",
+    "tagline": "Kora laboratwari yawe utuje, kabone n'iyo interineti yabura."
+  },
+  "nav": { "home": "Ahabanza", "status": "Imiterere ya sisitemu", "language": "Ururimi" },
+  "home": {
+    "title": "Murakaza neza kuri LabOS",
+    "intro": "Ibisabwa, ibisubizo, ububiko n'inyandiko zemewe ahantu hamwe hizewe, bigenewe amalaboratwari mato n'amavuriro.",
+    "cta": "Reba imiterere ya sisitemu"
+  },
+  "status": {
+    "title": "Imiterere ya sisitemu",
+    "loading": "Turi kugenzura seriveri...",
+    "unreachable": "Ntidushobora kugera kuri seriveri. Uzashobora gukomeza gukora nta interineti igihe uburyo bwa offline buzaba bwashyizweho.",
+    "overall": { "ok": "Ibintu byose bikora neza", "degraded": "Hari serivisi zimwe zidakora" },
+    "database": "Ububikoshingiro",
+    "redis": "Ububiko bw'agateganyo n'imirongo y'imirimo",
+    "up": "Irakora",
+    "down": "Ntikora",
+    "skipped": "Ntiyashyizweho",
+    "retry": "Ongera ugenzure"
+  },
+  "notFound": { "title": "Urupapuro ntirubonetse", "back": "Subira ahabanza" }
+}
