@@ -1,0 +1,13 @@
+# LabOS documentation
+
+| Area         | Start here                                                                                                                                                                                                                                                         |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Product      | [vision](product/vision.md), [personas](product/personas.md), [MVP scope](product/mvp-scope.md), [glossary](product/glossary.md)                                                                                                                                   |
+| Architecture | [overview](architecture/overview.md), [technology stack](architecture/tech-stack.md), [multi-tenancy](architecture/multi-tenancy.md), [offline sync](architecture/offline-sync.md), [security](architecture/security.md), [data model](architecture/data-model.md) |
+| Decisions    | [ADR index](adr/README.md)                                                                                                                                                                                                                                         |
+| Delivery     | [sprint plan](sprints/README.md), [future roadmap](sprints/future-roadmap.md)                                                                                                                                                                                      |
+| Operations   | [local development](runbooks/local-dev.md), [deployment](runbooks/deployment.md), [backup and restore](runbooks/backup-restore.md), [incident response](runbooks/incident-response.md)                                                                             |
+| Quality      | [testing strategy](testing/strategy.md)                                                                                                                                                                                                                            |
+| Compliance   | [data protection](compliance/data-protection.md), [health data checklist](compliance/health-data-checklist.md)                                                                                                                                                     |
+
+Documents describe intent and decisions; the code and tests are the source of truth for behaviour. Update the relevant document in the same pull request as the change.
